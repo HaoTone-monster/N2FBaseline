@@ -1,0 +1,6 @@
+export GEMINI_API_KEY="YOUR_API_KEY"
+export DASHSCOPE_API_KEY="YOUR_API_KEY"
+export ALIYUN_ACCESS_KEY_ID="YOUR_ALIYUN_ACCESS_KEY_ID"
+export ALIYUN_ACCESS_KEY_SECRET="QiOfdRg9m6cQh6ZmIjh40YsGVd6G1Q"
+export ALIYUN_APP_KEY="0e5N5BDjoPm4q001"
+python run.py -c configs/mm_story_agent_gemini.yaml

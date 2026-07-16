@@ -1,0 +1,82 @@
+story_dir: ""
+
+story_writer:
+  tool: qa_outline_story_writer
+  cfg:
+    llm: gemini
+    model_name: gemini-3.1-pro-preview
+    max_conv_turns: 0
+    num_outline: 4
+    adaptive_outline: true
+    min_outline: 4
+    max_outline: 4
+    pages_per_outline_min: 2
+    pages_per_outline_max: 4
+    temperature: 0.2
+  params:
+    novel_path: ""
+    main_role: ""
+    scene: ""
+
+image_generation:
+  tool: gemini_flash_image_t2i
+  cfg:
+    llm: gemini
+    model_name: gemini-3.1-flash-image-preview
+    device: cuda
+    num_turns: 3
+    height: 512
+    width: 1024
+    skip_existing: true
+    style_prompt: "Studio Ghibli-inspired hand-drawn animated film style, soft watercolor backgrounds, warm cinematic lighting, whimsical atmosphere, expressive anime faces, clean line art, painterly colors, highly consistent character design, beautiful animation movie aesthetic"
+  params:
+    seed: 112536
+
+music_generation:
+  tool: musicgen_t2m
+  cfg:
+    llm: gemini
+    model_name: facebook/musicgen-medium
+    num_turns: 3
+    device: cuda
+  params:
+    duration: 30.0
+
+video_compose:
+  tool: slideshow_video_compose
+  cfg: {}
+  params:
+    story_dir: "/home/dancer/pro/novel2film/mmstoryagent/MM_StoryAgent/outputs/easy/车站相遇_改"
+    height: 512
+    width: 1024
+    fps: 8
+    audio_sample_rate: 16000
+    audio_codec: mp3
+
+    # 基础页时长
+    default_page_duration: 4.0
+
+    # 文本时长自适应参数
+    chars_per_second: 4.5
+    min_page_duration: 3.0
+    max_page_duration: 12.0
+
+    caption:
+      font: resources/font/msyh.ttf
+      fontsize: 32
+      color: white
+      max_length: 50
+      area_height: 120
+
+    slideshow_effect:
+      fade_duration: 0.8
+      slide_duration: 0.4
+      zoom_speed: 0.5
+      move_ratio: 0.9
+      sound_volume: 0.6
+      music_volume: 0.5
+      bg_speech_ratio: 0.4
+
+reuse_story: false
+skip_existing_assets: false
+skip_existing_video: false

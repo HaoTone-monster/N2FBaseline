@@ -1,0 +1,56 @@
+# Python and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Frontend dependencies and build artifacts
+node_modules/
+.next/
+dist/
+build/
+
+# Model weights
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+*.h5
+*.gguf
+*.pkl
+weight/
+weights/
+checkpoints/
+
+# Generated and intermediate artifacts
+output/
+outputs/
+OUTPUT/
+final_output/
+final_outputs/
+generated_stories/
+.working_dir/
+asset/
+artifacts/
+cache/
+temp/
+tmp/
+*.mp4
+*.wav
+*.mp3
+*.log
+
+# Runtime manifests
+batch_core_manifest.jsonl
+batch_core_outputs.json
+batch_core_failed.txt
+failed_shots.json
+
+# Local credentials
+.env
+.env.*
+config.local.*
+secrets.*

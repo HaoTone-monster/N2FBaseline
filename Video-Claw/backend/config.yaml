@@ -1,0 +1,23 @@
+# Merge these values into video-claw/video-claw/backend/config.yaml
+# Keep your real API keys; only model names/base_url need to be changed.
+
+api_providers:
+  gemini:
+    api_key: "YOUR_API_KEY"
+    # Use the proxy/base URL from your pasted GeminiClient.
+    base_url: "https://api.qingyuntop.top"
+    enable_proxy: false
+  dashscope:
+    api_key: "YOUR_API_KEY"
+    # Video-Claw's Config may keep /api/v1; the new direct Wan client will normalize it.
+    base_url: "https://dashscope.aliyuncs.com/api/v1"
+    enable_proxy: false
+
+models:
+  llm: "gemini-3.1-pro-preview"
+  vlm: "gemini-3.1-pro-preview"
+  image_t2i: "gemini-3.1-flash-image-preview"
+  image_it2i: "gemini-3.1-flash-image-preview"
+  video: "wan2.7-r2v"
+  video_ratio: "16:9"
+  eval: "gemini-3.1-pro-preview"

@@ -1,0 +1,42 @@
+chat_model:
+  init_args:
+    api_key: ""
+    model: "gemini-2.5-pro"
+    max_workers: 5
+    retry_times: 3
+    retry_delay: 1.0
+    temperature: 0.7
+    top_p: 0.95
+    use_bearer_auth: false
+
+image_generator:
+  class_path: tools.image_generator_gemini31_flash_image_qingyun_api.ImageGeneratorGemini31FlashImageQingyunAPI
+  init_args:
+    api_key: ""
+    model: "gemini-3.1-flash-image-preview"
+    use_bearer_auth: false
+  max_requests_per_minute: 10
+  max_requests_per_day: 500
+
+video_generator:
+  class_path: tools.video_generator_ltx23_local.VideoGeneratorLTX23Local
+  init_args:
+    ltx_python: /home/dancer/pro/novel2film/LTX-2/.venv/bin/python
+    ltx_workdir: /home/dancer/pro/novel2film/LTX-2
+    checkpoint_path: /home/dancer/pro/novel2film/MovieAgent-main/movie_agent/weight/LTX2.3/ltx-2.3-22b-dev.safetensors
+    distilled_lora_path: /home/dancer/pro/novel2film/MovieAgent-main/movie_agent/weight/LTX2.3/ltx-2.3-22b-distilled-lora-384.safetensors
+    spatial_upscaler_path: /home/dancer/pro/novel2film/MovieAgent-main/movie_agent/weight/LTX2.3/ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+    gemma_root: /home/dancer/pro/novel2film/MovieAgent-main/movie_agent/weight/Gamma3
+    pipeline_module: ltx_pipelines.ti2vid_two_stages
+    cuda_visible_devices: "1,2,3"
+    image_start_frame: 0
+    image_strength: 1.0
+    num_frames: 33
+    max_batch_size: 1
+    streaming_prefetch_count: 1
+    width: 576
+    height: 320
+  max_requests_per_minute: null
+  max_requests_per_day: null
+
+working_dir: .working_dir/idea2video

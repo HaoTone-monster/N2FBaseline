@@ -1,0 +1,79 @@
+story_dir: generated_stories/example
+
+story_writer:
+  tool: qa_outline_story_writer
+  cfg:
+    llm: gemini
+    model_name: gemini-2.5-pro
+    max_conv_turns: 3
+    num_outline: 4
+    temperature: 0.5
+  params:
+    novel_path: "/home/dancer/pro/novel2film/mmstoryagent/MM_StoryAgent/data/script.txt"
+    main_role: "(no main role specified)"
+    scene: "(no scene specified)"
+
+sound_generation:
+  tool: audioldm2_t2a
+  cfg:
+    num_turns: 3
+    device: cuda
+    sample_rate: &sample_rate 16000
+  params:
+    guidance_scale: 3.5
+    seed: 0
+    ddim_steps: 200
+    n_candidate_per_text: 3
+
+speech_generation:
+  tool: cosyvoice_tts
+  cfg:
+    sample_rate: *sample_rate
+  params:
+    voice: longyuan
+
+image_generation:
+  tool: gemini_flash_image_t2i
+  cfg:
+    llm: gemini
+    model_name: gemini-3.1-flash-image-preview
+    device: cuda
+    num_turns: 3
+    height: &image_height 512
+    width: &image_width 1024
+  params:
+    seed: 112536
+
+music_generation:
+  tool: musicgen_t2m
+  cfg:
+    llm: gemini
+    model_name: facebook/musicgen-medium
+    num_turns: 3
+    device: cuda
+  params:
+    duration: 30.0
+
+video_compose:
+  tool: slideshow_video_compose
+  cfg: {}
+  params:
+    height: *image_height
+    width: *image_width
+    story_dir: generated_stories/example
+    fps: 8
+    audio_sample_rate: *sample_rate
+    audio_codec: mp3
+    caption:
+      font: resources/font/msyh.ttf
+      fontsize: 32
+      color: white
+      max_length: 50
+    slideshow_effect:
+      bg_speech_ratio: 0.6
+      sound_volume: 0.6
+      music_volume: 0.5
+      fade_duration: 0.8
+      slide_duration: 0.4
+      zoom_speed: 0.5
+      move_ratio: 0.9
